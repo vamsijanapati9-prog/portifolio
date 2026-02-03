@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Me - Janapati Vamsi{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>Contact Me</h1>
+        <p class="breadcrumb">Home > Contact</p>
+    </div>
+</div>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h2>Get In Touch</h2>
+                <p>Have a project, opportunity, or just want to connect? I'd love to hear from you! Let's collaborate and create something amazing together.</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <h3>📧 Email</h3>
+                        <p><a href="mailto:vamsijanapat@gmail.com">vamsijanapat@gmail.com</a></p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <h3>📱 Phone</h3>
+                        <p><a href="tel:+919392545932">+91 93925 45932</a></p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <h3>📍 Location</h3>
+                        <p>Sathupally, Telangana, India</p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <h3>🔗 Connect With Me</h3>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/vamsi-janapati-3" target="_blank">LinkedIn</a>
+                            <a href="https://github.com/vamsijanapati" target="_blank">GitHub</a>
+                            <a href="mailto:vamsijanapat@gmail.com" target="_blank">Email</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form-wrapper">
+                <form method="POST" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="6" required class="form-textarea"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section">
+    <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h3>What is your background?</h3>
+                <p>I'm a B.Tech student in Information Technology with AI&ML specialization at Mother Teresa Institute of Science & Technology, 
+                Sathupally with a CGPA of 7.5. I have expertise in Python, Java, SQL, and machine learning.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>What types of projects do you work on?</h3>
+                <p>I specialize in machine learning projects, data science analysis, and predictive modeling. 
+                I also have web development skills with HTML, CSS, JavaScript, and SQL for full-stack applications.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Do you have any certifications?</h3>
+                <p>Yes! I have a Hackathon Certification on Data Science With ML&AI and a Cisco Certification in Data Structures Course. 
+                I'm committed to continuous learning and skill development.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>What are your key projects?</h3>
+                <p>I have developed two major academic projects: Crop Yield Prediction using ML models and House Price Prediction. 
+                Both involve data analysis, feature engineering, and machine learning implementation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

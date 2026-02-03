@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Resume - Janapati Vamsi{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>My Resume</h1>
+        <p class="breadcrumb">Home > Resume</p>
+    </div>
+</div>
+
+<section class="resume-section">
+    <div class="container">
+        <div class="resume-grid">
+            <div class="resume-upload">
+                <h2>Resume Download</h2>
+                <p>Download my professional resume in PDF format.</p>
+                
+                <form method="POST" enctype="multipart/form-data" class="upload-form">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="resume_file" name="resume_file" required 
+                               accept=".pdf,.txt,.doc,.docx,.png,.jpg,.jpeg,.gif"
+                               class="file-input">
+                        <label for="resume_file" class="file-label">
+                            <span class="file-icon">📄</span>
+                            <span class="file-text">Choose a file or drag it here</span>
+                            <span class="file-hint">Supported: PDF, DOC, DOCX, TXT, PNG, JPG (Max 16MB)</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">Upload File</button>
+                </form>
+                
+                <h3>My Resume Details</h3>
+                <p>B.Tech Information Technology (AI&ML) Student</p>
+                <a href="#" class="btn btn-secondary" download>Download Resume (PDF)</a>
+            </div>
+            
+            <div class="resume-content">
+                <h2>Professional Profile</h2>
+                
+                <div class="resume-section">
+                    <h3>Executive Summary</h3>
+                    <p>Highly motivated and adaptable B.Tech Information Technology student with a strong foundation in software development principles and programming. Demonstrates proven ability to solve complex problems and collaborate effectively within cross-functional teams. Eager to leverage technical skills and a commitment to continuous learning to contribute to the success of dynamic organizations.</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h3>Core Competencies</h3>
+                    <ul class="skills-list">
+                        <li>Machine Learning & Data Science</li>
+                        <li>Python Programming</li>
+                        <li>Data Structures & Algorithms</li>
+                        <li>Object-Oriented Programming (OOPs)</li>
+                        <li>Web Development (HTML, CSS, JavaScript)</li>
+                        <li>SQL Database Design</li>
+                        <li>Problem-Solving & Analytical Thinking</li>
+                        <li>Communication & Team Collaboration</li>
+                    </ul>
+                </div>
+                
+                <div class="resume-section">
+                    <h3>Academic Projects</h3>
+                    
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>Crop Yield Prediction</h4>
+                            <span class="resume-date">2023 - 2024</span>
+                        </div>
+                        <p class="company">Academic Project</p>
+                        <ul class="duties-list">
+                            <li>Developed machine learning model to estimate crop production before harvest</li>
+                            <li>Analyzed soil data (type, nutrients, moisture, pH) and weather factors</li>
+                            <li>Implemented statistical and machine learning models using Python</li>
+                            <li>Integrated remote sensing and satellite imagery analysis</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>House Price Prediction</h4>
+                            <span class="resume-date">2023 - 2024</span>
+                        </div>
+                        <p class="company">Academic Project</p>
+                        <ul class="duties-list">
+                            <li>Created predictive model for real estate price estimation</li>
+                            <li>Analyzed historical real estate data and market conditions</li>
+                            <li>Incorporated location, neighborhood, and property features</li>
+                            <li>Developed machine learning models to assist buyer decision-making</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h3>Education</h3>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>B.Tech Information Technology (AI&ML Specialization)</h4>
+                            <span class="resume-date">2022 - Present</span>
+                        </div>
+                        <p class="company">Mother Teresa Institute of Science & Technology, Sathupally, Telangana</p>
+                        <p>CGPA: 7.5</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>Intermediate (MPC)</h4>
+                            <span class="resume-date">May 2022</span>
+                        </div>
+                        <p class="company">Gayathri Junior College, Sathupally, Telangana</p>
+                        <p>Percentage: 49.5%</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h4>10th Class (SSC)</h4>
+                            <span class="resume-date">May 2020</span>
+                        </div>
+                        <p class="company">Sri Vivekananda Vidyalam, Moddulagudem</p>
+                        <p>CGPA: 10</p>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h3>Certifications</h3>
+                    <ul class="skills-list">
+                        <li>Hackathon Certification on Data Science With ML&AI</li>
+                        <li>Cisco Certification in Data Structures Course</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="uploaded-files-section">
+    <div class="container">
+        <h2>Uploaded Files</h2>
+        
+        {% if uploaded_files %}
+        <div class="files-list">
+            {% for file in uploaded_files|reverse %}
+            <div class="file-item">
+                <div class="file-info">
+                    <span class="file-name">{{ file.original_name }}</span>
+                    <span class="file-date">{{ file.upload_time }}</span>
+                </div>
+                <a href="{{ url_for('download', filename=file.filename) }}" class="btn btn-small">Download</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-files">No resumes uploaded yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

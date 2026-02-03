@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Services - Janapati Vamsi{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>Services & Expertise</h1>
+        <p class="breadcrumb">Home > Services</p>
+    </div>
+</div>
+
+<section class="services-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>What I Offer</h2>
+            <p class="section-subtitle">Data Science, Machine Learning, and Web Development Services</p>
+        </div>
+        
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <div class="service-icon">{{ service.icon }}</div>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="detailed-services">
+    <div class="container">
+        <div class="service-detail-item">
+            <div class="service-detail-grid">
+                <div class="service-detail-text">
+                    <h2>Machine Learning Solutions</h2>
+                    <p>I develop predictive machine learning models tailored to solve real-world problems. 
+                    From data preprocessing to model deployment, I handle every aspect of ML projects.</p>
+                    
+                    <h4>What's Included:</h4>
+                    <ul class="service-list">
+                        <li>Problem analysis and model selection</li>
+                        <li>Data preprocessing and feature engineering</li>
+                        <li>Model development and training</li>
+                        <li>Performance optimization</li>
+                        <li>Deployment and monitoring</li>
+                    </ul>
+                </div>
+                <div class="service-detail-image">
+                    <div class="placeholder-service">🤖</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-detail-item">
+            <div class="service-detail-grid">
+                <div class="service-detail-image">
+                    <div class="placeholder-service">📊</div>
+                </div>
+                <div class="service-detail-text">
+                    <h2>Data Analysis & Visualization</h2>
+                    <p>Transform raw data into actionable insights through comprehensive analysis 
+                    and compelling visualizations that tell your data's story.</p>
+                    
+                    <h4>What's Included:</h4>
+                    <ul class="service-list">
+                        <li>Exploratory data analysis</li>
+                        <li>Statistical analysis</li>
+                        <li>Data visualization</li>
+                        <li>Insights and recommendations</li>
+                        <li>Report generation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-detail-item">
+            <div class="service-detail-grid">
+                <div class="service-detail-text">
+                    <h2>Web Development</h2>
+                    <p>Create responsive, functional web applications using modern web technologies 
+                    with clean code architecture and best practices.</p>
+                    
+                    <h4>What's Included:</h4>
+                    <ul class="service-list">
+                        <li>Frontend development (HTML, CSS, JavaScript)</li>
+                        <li>Backend development (Python, SQL)</li>
+                        <li>Database design</li>
+                        <li>Responsive design</li>
+                        <li>Testing and debugging</li>
+                    </ul>
+                </div>
+                <div class="service-detail-image">
+                    <div class="placeholder-service">💻</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-detail-item">
+            <div class="service-detail-grid">
+                <div class="service-detail-image">
+                    <div class="placeholder-service">📚</div>
+                </div>
+                <div class="service-detail-text">
+                    <h2>Technical Guidance</h2>
+                    <p>Get expert assistance with algorithm design, data structure optimization, 
+                    and best practices in software development and problem-solving.</p>
+                    
+                    <h4>What's Included:</h4>
+                    <ul class="service-list">
+                        <li>Algorithm design and optimization</li>
+                        <li>Data structures guidance</li>
+                        <li>Code review and suggestions</li>
+                        <li>Problem-solving assistance</li>
+                        <li>Best practices consultation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pricing-section">
+    <div class="container">
+        <h2 class="section-title">Engagement Models</h2>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Small Project</h3>
+                <div class="price">Flexible</div>
+                <p class="price-period">Per Project Basis</p>
+                <ul class="pricing-features">
+                    <li>Data analysis</li>
+                    <li>Small ML models</li>
+                    <li>Quick consultations</li>
+                </ul>
+                <button class="btn btn-secondary">Get Started</button>
+            </div>
+            
+            <div class="pricing-card featured">
+                <h3>Full Project</h3>
+                <div class="price">Custom</div>
+                <p class="price-period">Based on Scope</p>
+                <ul class="pricing-features">
+                    <li>End-to-end ML solution</li>
+                    <li>Complete web application</li>
+                    <li>Ongoing support</li>
+                    <li>Regular updates</li>
+                </ul>
+                <button class="btn btn-primary">Recommended</button>
+            </div>
+            
+            <div class="pricing-card">
+                <h3>Collaboration</h3>
+                <div class="price">Negotiable</div>
+                <p class="price-period">Contact for Details</p>
+                <ul class="pricing-features">
+                    <li>Academic projects</li>
+                    <li>Internships</li>
+                    <li>Research collaboration</li>
+                    <li>Team projects</li>
+                </ul>
+                <button class="btn btn-secondary">Contact</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Get Started?</h2>
+        <p>Let's discuss your project requirements and create something amazing together.</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-primary btn-large">Get In Touch</a>
+    </div>
+</section>
+
+{% endblock %}
